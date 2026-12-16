@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{课程标题}} · 学习讲义</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --ink:#1a1d24; --sub:#5b6472;
+    --line:#e3e7ee; --accent:#2563eb; --accent-soft:#eaf1ff;
+    --warn:#b45309; --warn-soft:#fff7e6; --err:#c0392b; --err-soft:#fdecea;
+    --ok:#1e7e4f; --ok-soft:#e9f7ef; --purple:#7c3aed; --purple-soft:#f3edff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.85;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 90px}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:18px;
+    padding:34px 36px 30px;box-shadow:0 12px 30px rgba(37,99,235,.18);margin-bottom:26px}
+  header.hero h1{margin:0 0 8px;font-size:27px}
+  header.hero p{margin:4px 0;color:#dbe7ff;font-size:14.5px}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:4px 11px;border-radius:20px;font-size:12.5px}
+  .notice{background:var(--purple-soft);border:1px solid #d9c8ff;border-radius:12px;
+    padding:16px 20px;margin-bottom:24px;font-size:14px;color:#5b21b6}
+  .scope{background:#eef6ff;border:1px solid #c9dcff;border-radius:12px;
+    padding:14px 20px;margin-bottom:24px;font-size:14px;color:#1e40af}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:26px}
+  nav.toc b{font-size:14px;color:var(--sub);letter-spacing:1px}
+  nav.toc ol{margin:10px 0 0;padding-left:22px;columns:2;column-gap:30px}
+  nav.toc a{color:var(--accent);text-decoration:none;font-size:14px}
+  nav.toc a:hover{text-decoration:underline}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 30px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(20,30,60,.04)}
+  section h2{margin:0 0 16px;font-size:21px;color:#12306b;display:flex;align-items:center;gap:10px}
+  section h2 .n{background:var(--accent-soft);color:var(--accent);border-radius:9px;
+    font-size:14px;padding:3px 10px;font-weight:700}
+  h3{font-size:16.5px;margin:22px 0 8px;color:#1f2a44}
+  p{margin:9px 0}
+  .lead{color:var(--sub);font-size:14.5px}
+  .formula{background:#f6f8fc;border-left:4px solid var(--accent);border-radius:8px;
+    padding:10px 18px;margin:12px 0;overflow-x:auto;text-align:center}
+  .box{border-radius:10px;padding:14px 18px;margin:14px 0;font-size:14.5px}
+  .box.def{background:var(--accent-soft);border:1px solid #c9dcff}
+  .box.sup{background:#f5f3ff;border:1px solid #ddd6fe;color:#5b21b6}
+  .box.warn{background:var(--warn-soft);border:1px solid #f5d99a;color:#7a4a06}
+  .box.err{background:var(--err-soft);border:1px solid #f3c2bc;color:#8e2b20}
+  .box.ok{background:var(--ok-soft);border:1px solid #bfe5cf;color:#12603a}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.3px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#eef2f9;color:#1f2a44;font-weight:600}
+  tr:nth-child(even) td{background:#fbfcfe}
+  .ex{border:1px solid #cfdcf3;border-radius:14px;padding:0;margin:20px 0;overflow:hidden;background:#fff}
+  .ex>.hd{background:linear-gradient(90deg,#eef4ff,#f8fbff);padding:13px 18px;border-bottom:1px solid #d8e4f7;
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .ex>.hd .no{background:var(--accent);color:#fff;font-weight:700;font-size:14px;padding:3px 11px;border-radius:8px}
+  .ex>.hd .loc{font-size:12.5px;color:#5b6472;background:#fff;border:1px solid #d8e4f7;padding:2px 9px;border-radius:20px}
+  .ex>.hd .title{font-weight:700;color:#12306b;font-size:15.5px}
+  .ex>.bd{padding:16px 20px 18px}
+  .ex .step{margin:12px 0;padding-left:16px;border-left:3px solid #dbe6fb}
+  .ex .step b{color:var(--accent)}
+  .ex .why{background:#f0fdf6;border:1px solid #c6ecd6;border-radius:8px;padding:9px 14px;margin:10px 0;font-size:14px;color:#12603a}
+  .ex .answer{background:#eef4ff;border:1px solid #c9dcff;border-radius:8px;padding:10px 15px;margin-top:12px;font-weight:600;color:#12306b}
+  .raw{background:#fffdf5;border:1px dashed #d9c98a;border-left:4px solid #d4a72c;border-radius:8px;
+    padding:12px 16px;margin:10px 0;font-family:"KaiTi","STKaiti",serif;font-size:15.5px;color:#5b4611}
+  .raw .lbl{font-family:inherit;font-weight:700;color:#8a6a13;display:block;margin-bottom:4px;font-size:13.5px}
+  .mistake{border:1px solid #f0c4bd;border-radius:11px;padding:16px 20px;margin:18px 0;background:#fffafa}
+  .mistake h3,.fix h3{margin:0 0 8px;font-size:16px}
+  .mistake h3{color:var(--err)} .fix h3{color:var(--ok)}
+  .mistake .loc{font-size:12.5px;color:#8e2b20;background:var(--err-soft);padding:2px 9px;border-radius:20px}
+  .mistake .wrong{color:var(--err);font-weight:600} .mistake .right{color:var(--ok);font-weight:600}
+  .fix{border:1px solid #bfe5cf;border-radius:11px;padding:16px 20px;margin:18px 0;background:#f8fdfa}
+  .qgroup-title{font-size:15px;font-weight:700;color:#12306b;margin:22px 0 10px;padding-left:10px;
+    border-left:4px solid var(--accent)}
+  .q{border:1px solid var(--line);border-radius:12px;margin:11px 0;background:#fbfcff;overflow:hidden}
+  .qhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 15px;background:#f4f7fd;border-bottom:1px solid var(--line)}
+  .qno{background:#334155;color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:7px}
+  .stars{font-size:14px;letter-spacing:2px;color:#e0a106;white-space:nowrap}
+  .qsrc{font-size:12px;color:#5b6472;background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:20px}
+  .hbtn{margin-left:auto;background:#fff7e6;color:#9a5b06;border:1px solid #e7c27d;
+    border-radius:8px;font-size:12.5px;padding:6px 13px;cursor:pointer;transition:.15s;font-weight:600}
+  .hbtn:hover{background:#ffedcc} .hbtn.open{background:#fef3c7;border-color:#d9a441}
+  .vbtn{margin-left:6px;background:var(--accent);color:#fff;border:none;border-radius:8px;
+    font-size:12.5px;padding:6px 13px;cursor:pointer;transition:.15s;font-weight:600}
+  .vbtn:hover{background:#1d4ed8} .vbtn.open{background:#0f766e}
+  .qbody{padding:12px 18px;font-size:15px}
+  .qhint{display:none;padding:13px 18px;border-top:1px dashed #e4cf9c;background:#fffdf5;font-size:14.6px}
+  .qhint .htitle{font-weight:700;color:#a16207;margin-bottom:6px}
+  .qhint .htext{color:#6b5324;line-height:1.85}
+  .qans{display:none;padding:14px 18px;border-top:1px dashed #c7d4ea;background:#f8fbff;font-size:14.6px}
+  .qans .atitle{font-weight:700;color:#0f766e;margin-bottom:6px}
+  .qans .step{margin:7px 0;padding-left:14px;border-left:3px solid #bfe5cf}
+  .mmap{background:linear-gradient(160deg,#f8fbff,#f3f7ff);border:1px solid #cddcf5;border-radius:16px;padding:24px 26px;margin:18px 0 6px}
+  .mm-root{text-align:center;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:12px;
+    padding:12px 18px;font-weight:700;font-size:18px;box-shadow:0 8px 20px rgba(37,99,235,.2)}
+  .mm-root small{display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:3px}
+  .mm-stem{width:3px;height:22px;background:#93b4f5;margin:0 auto}
+  .mm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .mm-node{background:#fff;border:1px solid #d9e3f5;border-left:5px solid var(--accent);border-radius:11px;padding:13px 15px}
+  .mm-node:nth-child(2){border-left-color:#0f766e}.mm-node:nth-child(3){border-left-color:#7c3aed}
+  .mm-node:nth-child(4){border-left-color:#b45309}.mm-node:nth-child(5){border-left-color:#be123c}
+  .mm-node:nth-child(6){border-left-color:#1e7e4f}
+  .mm-node h4{margin:0 0 7px;font-size:14.5px;color:#12306b}
+  .mm-node .pg{font-size:11.5px;color:#6b7280;background:#f1f5f9;border-radius:20px;padding:2px 8px;margin-left:6px;font-weight:400}
+  .mm-node ul{margin:0;padding-left:17px;font-size:13.6px;color:#374151;line-height:1.75}
+  .mm-node li{margin:3px 0} .mm-node b{color:#12306b}
+  .mm-flow{margin-top:18px;background:#eef6ff;border:1px solid #c9dcff;border-radius:11px;padding:14px 16px;font-size:14px}
+  .mm-flow .fl-title{font-weight:700;color:#1e40af;margin-bottom:9px}
+  .mm-flow .fl-steps{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .mm-flow .fl-step{background:#fff;border:1px solid #bcd3fa;border-radius:8px;padding:5px 11px;color:#1e3a8a;font-weight:600}
+  .mm-flow .fl-arrow{color:#3b82f6;font-weight:700}
+  .mm-flow .fl-note{margin-top:9px;color:#5b6472;font-size:13px}
+  footer{text-align:center;color:var(--sub);font-size:12.5px;margin-top:30px;line-height:1.9}
+  @media(max-width:760px){.wrap{padding:18px 12px 50px}section{padding:18px 16px}
+    nav.toc ol{columns:1}header.hero{padding:24px 20px}.mm-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>{{课程标题}}</h1>
+  <p>一对一精讲讲义 · 逻辑主线完全依照手写笔记，教材与课件仅作补充</p>
+  <p>{{材料说明：页数/来源/核对情况}}</p>
+  <div class="tags">{{标签列表：<span>…</span>}}</div>
+</header>
+
+<div class="scope">
+  <b>内容范围说明：</b>{{以笔记为准的范围说明；如有排除内容在此声明}}
+</div>
+
+<nav class="toc"><b>目录</b><ol>
+  {{目录项：<li><a href="#smap">复习思维导图</a></li>}}
+</ol></nav>
+
+<!-- ===== 在此填充正文：思维导图 section、知识框架、核心概念、例题精讲、笔误辨析、自测题 ===== -->
+<!-- 公式写 \(行内\) 与 \[独立\]，生成完毕后运行 render_formulas.js 转成 SVG -->
+<!-- {{CONTENT}} -->
+
+<footer>{{脚注：材料来源、编号规则、习题来源、公式排版说明}}</footer>
+</div>
+<script>
+function toggleHint(btn){
+  var card = btn.closest('.q');
+  var hint = card.querySelector('.qhint');
+  var isOpen = hint.style.display === 'block';
+  hint.style.display = isOpen ? 'none' : 'block';
+  btn.textContent = isOpen ? '思路指引' : '收起指引';
+  btn.classList.toggle('open', !isOpen);
+}
+function toggleAns(btn){
+  var card = btn.closest('.q');
+  var ans = card.querySelector('.qans');
+  var isOpen = ans.style.display === 'block';
+  ans.style.display = isOpen ? 'none' : 'block';
+  btn.textContent = isOpen ? '查看答案' : '收起答案';
+  btn.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
